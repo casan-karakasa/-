@@ -1,0 +1,15 @@
+{
+  "level": 3,
+  "use": "office",
+  "core": "AI employee Mimi's latest report: how many action items are open, the urgent one first, today's next event, drafts waiting for review, when she last made her round",
+  "asked": "",
+  "theme": false,
+  "build": "digest",
+  "things": ["daily report sheet", "memo slip left on a desk", "name badge", "attendance tag board", "ruled notebook", "approval stamp"],
+  "ideas": [
+    {"name": "Memo slip", "body": "pale stone note with a dark top rule, rabbit face in a corner circle, pine green accent", "holds": "big count of open items, urgent item on the first ruled line", "detail": "no paper texture, no tape", "own": false, "ground": "#EEF0EC #171B1C #2C5B4D #B23A2A; dark #131617 #E7E6E0 #86B8A5 #E88470", "type": "default", "rows": "hairline-ruled rows, urgent mark then title, source below", "fit": 5, "calm": false},
+    {"name": "Name badge", "body": "deep pine green card, white rabbit badge circle at left, white ink", "holds": "Mimi's one-line report beside her face, counts as three small figures", "detail": "no lanyard, no clip", "own": false, "ground": "#24493E #FFFFFF #CFE3D9 #F2B7A8; dark #1B352D #F1F4F1 #A9CDBD #F2B7A8", "type": "rounded", "rows": "white title, pale green meta", "fit": 3, "calm": false},
+    {"name": "Stamp tally", "body": "white sheet with three round stamp rings in a row, red ring for urgent", "holds": "each ring holds a count: to do, drafts, requests", "detail": "no ink bleed", "own": false, "ground": "#FBFAF6 #1B2021 #B23A2A #2C5B4D; dark #17191A #ECEAE4 #E88470 #86B8A5", "type": "default", "rows": "title with small ring mark", "fit": 3, "calm": false},
+    {"name": "Plain card", "body": "white card, ink and gray text, green for the icon and count", "holds": "count as the hero number, list of items under it", "detail": "no object", "own": false, "ground": "#FFFFFF #1C1C1E #2C5B4D #8E8E93; dark #1C1C1E #F2F2F7 #86B8A5 #8E8E93", "type": "default", "rows": "title, gray meta line", "fit": 4, "calm": true}
+  ]
+}

@@ -1,0 +1,30 @@
+{
+ "at": "2027-01-01T12:20:00Z",
+ "say": "返信が必要なメールはなし。SouAIの請求書だけご確認を。",
+ "todos": [
+  {
+   "title": "KUKAKUへ契約依頼を送信済み。返信待ち",
+   "urgent": true
+  },
+  {
+   "title": "SouAI請求書495,000円の支払い。1/31まで",
+   "urgent": false
+  },
+  {
+   "title": "クラウドサイン12月分の明細と決済案内を確認",
+   "urgent": false
+  },
+  {
+   "title": "Slack・Notionなどに新端末のログイン通知",
+   "urgent": false
+  }
+ ],
+ "events": [
+  {
+   "time": "9:00–10:00",
+   "title": "株式会社CasaNミーティング"
+  }
+ ],
+ "drafts": 0,
+ "requests": 0
+}
