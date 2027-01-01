@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CasaN AI社員デスク</title>
+<meta name="claude:search" content="AI社員の仕事ぶりを見る専用画面。朝の報告（予定と対応事項）、メール返信の下書き、依頼箱、作業記録が一枚に並ぶ。依頼を書き込むとAI社員が次の巡回で取りかかり、結果がここに戻る。AI秘書ボード、業務デスクとも呼べる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: AI社員の机。上に名札と勤務状況、左に今日の報告、中央に確認待ちの下書き、右に依頼箱、下に作業記録 */
+:root{
+  --board:#f6f8f7; --panel:#ffffff; --frame:#b8bfc6; --ink:#1c2632; --muted:#65707c;
+  --line:#dde2e5; --accent:#1f5fbf; --accent-soft:#e3ecfa;
+  --green:#1c8757; --green-soft:#e1f3ea; --red:#cf3a2e; --red-soft:#fbe6e3; --orange:#b96a14; --orange-soft:#fbefe1;
+  --f-marker:"Klee One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
+  --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --board:#171c21; --panel:#1e242a; --frame:#3b444d; --ink:#e7ecef; --muted:#97a2ad;
+  --line:#2b333b; --accent:#6b9cf0; --accent-soft:#1f2c42;
+  --green:#4fc28a; --green-soft:#183326; --red:#f07468; --red-soft:#3d211e; --orange:#eea35a; --orange-soft:#3a2c1c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --board:#171c21; --panel:#1e242a; --frame:#3b444d; --ink:#e7ecef; --muted:#97a2ad;
+  --line:#2b333b; --accent:#6b9cf0; --accent-soft:#1f2c42;
+  --green:#4fc28a; --green-soft:#183326; --red:#f07468; --red-soft:#3d211e; --orange:#eea35a; --orange-soft:#3a2c1c; color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--board);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.6;
+  padding:16px;display:flex;flex-direction:column;gap:14px;max-width:1400px;margin-inline:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+
+header{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px}
+.ttl small{display:block;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+.ttl h1{font-family:var(--f-marker);font-weight:600;font-size:30px;line-height:1.15;text-wrap:balance}
+.duty{display:flex;flex-wrap:wrap;gap:6px 18px;margin-left:auto;align-items:center;font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:700;
+  background:var(--green-soft);color:var(--green)}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.busy{background:var(--orange-soft);color:var(--orange)}
+.pill.off{background:var(--line);color:var(--muted)}
+#status{font-size:13px;color:var(--muted)}
+#status.warn{color:var(--red)}
+
+.desk{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:14px;align-items:start}
+section{background:var(--panel);border:1.5px solid var(--frame);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px;min-width:0}
+section>h2{font-family:var(--f-marker);font-weight:600;font-size:20px;display:flex;align-items:baseline;gap:10px}
+section>h2 .count{font-family:var(--f-body);font-size:12px;font-weight:700;border-radius:999px;padding:1px 9px;background:var(--accent-soft);color:var(--accent)}
+section>h2 .count.alert{background:var(--red-soft);color:var(--red)}
+h3{font-size:12px;letter-spacing:.1em;color:var(--muted);font-weight:700}
+.sub{font-size:13px;color:var(--muted)}
+.empty{font-size:14px;color:var(--muted);padding:6px 0}
+.lead{font-family:var(--f-marker);font-size:16px;white-space:pre-wrap;overflow-wrap:anywhere}
+
+ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.sched li{display:grid;grid-template-columns:5.2em 1fr;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched time{font-weight:700;color:var(--accent)}
+.sched span{overflow-wrap:anywhere}
+.sched small{display:block;color:var(--muted);font-size:12px}
+.todo li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid var(--line)}
+.todo li:first-child{border-top:0}
+.todo input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--green);flex:none}
+.todo label{overflow-wrap:anywhere;min-width:0}
+.todo small{display:block;color:var(--muted);font-size:12px}
+.todo .done label{color:var(--muted);text-decoration:line-through}
+.tag{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
+.tag.urgent{background:var(--red-soft);color:var(--red)}
+.tag.wait{background:var(--orange-soft);color:var(--orange)}
+.tag.work{background:var(--accent-soft);color:var(--accent)}
+.tag.ok{background:var(--green-soft);color:var(--green)}
+
+.card{border:1.5px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card.pending{border-left:5px solid var(--orange)}
+.card.checked{opacity:.7}
+.card h4{margin:0;font-size:15px;overflow-wrap:anywhere}
+.card .meta{font-size:12px;color:var(--muted);overflow-wrap:anywhere}
+.card pre{margin:0;font:inherit;font-size:14px;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--board);border-radius:6px;padding:10px;max-height:220px;overflow:auto}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{border:1.5px solid var(--line);background:var(--panel);border-radius:8px;padding:5px 12px;line-height:1.3;font-size:14px;text-decoration:none;color:inherit;display:inline-block}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.btn.primary:disabled{opacity:.5;cursor:default}
+.stack{display:flex;flex-direction:column;gap:10px}
+
+form{display:flex;flex-direction:column;gap:8px}
+textarea{width:100%;min-height:92px;resize:vertical;border:1.5px solid var(--line);border-radius:8px;background:var(--board);padding:10px;line-height:1.5}
+select{border:1.5px solid var(--line);border-radius:8px;background:var(--panel);padding:5px 8px}
+.log li{display:grid;grid-template-columns:8.5em 1fr;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:13px}
+.log li:first-child{border-top:0}
+.log time{color:var(--muted)}
+.log span{overflow-wrap:anywhere}
+.rules{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 18px}
+@media (prefers-reduced-motion:no-preference){.pill.busy::before{animation:blink 1.4s infinite}}
+@keyframes blink{50%{opacity:.25}}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">
+    <small>CasaN 専属 AI社員</small>
+    <h1>AI社員デスク</h1>
+  </div>
+  <div class="duty">
+    <span class="pill off" id="duty">接続中</span>
+    <span>最終巡回 <b class="num" id="lastRun">まだありません</b></span>
+    <span>巡回予定 <b class="num">毎日 7:43 / 11:43 / 15:43</b></span>
+  </div>
+</header>
+<div id="status" role="status">データを読み込んでいます…</div>
+
+<div class="desk">
+  <section aria-labelledby="h-report">
+    <h2 id="h-report">今日の報告 <span class="sub num" id="reportDate"></span></h2>
+    <p class="lead" id="summary" hidden></p>
+    <div class="stack">
+      <h3>予定</h3>
+      <ul class="sched" id="sched"></ul>
+      <p class="empty" id="schedEmpty">まだ報告がありません。次の巡回で届きます。</p>
+    </div>
+    <div class="stack" id="tomorrowBox" hidden>
+      <h3>明日の予定</h3>
+      <ul class="sched" id="tomorrow"></ul>
+    </div>
+    <div class="stack">
+      <h3>対応事項</h3>
+      <ul class="todo" id="todos"></ul>
+      <p class="empty" id="todoEmpty">対応事項はありません。</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-drafts">
+    <h2 id="h-drafts">下書き <span class="count" id="draftCount" hidden></span></h2>
+    <p class="sub">社外あての文面は送信しません。Gmailの下書きに入れてあるので、確かめてから送ってください。</p>
+    <div class="stack" id="drafts"></div>
+    <p class="empty" id="draftEmpty">確認待ちの下書きはありません。</p>
+  </section>
+
+  <section aria-labelledby="h-req">
+    <h2 id="h-req">依頼箱 <span class="count" id="reqCount" hidden></span></h2>
+    <form id="reqForm">
+      <label class="sub" for="reqText">頼みたい仕事を書いてください。次の巡回で取りかかります。</label>
+      <textarea id="reqText" placeholder="例）山田様あてに、契約書と重要事項説明書の送付状を作って" required></textarea>
+      <div class="row">
+        <label class="sub" for="reqKind">種類</label>
+        <select id="reqKind">
+          <option>おまかせ</option>
+          <option>書類・資料づくり</option>
+          <option>メール・連絡の下書き</option>
+          <option>調べもの</option>
+          <option>予定の登録</option>
+        </select>
+        <button class="btn primary" id="reqSend" type="submit" disabled>依頼する</button>
+      </div>
+    </form>
+    <div class="stack" id="reqs"></div>
+    <p class="empty" id="reqEmpty">依頼はまだありません。</p>
+  </section>
+</div>
+
+<section aria-labelledby="h-log">
+  <h2 id="h-log">作業記録</h2>
+  <ul class="log" id="log"></ul>
+  <p class="empty" id="logEmpty">記録はまだありません。</p>
+  <p class="rules"><span>自動でやること：社内への報告、カレンダー登録、下書きづくり、書類の保存</span><span>必ず確認をもらうこと：社外への送信</span></p>
+</section>
+
+<script>
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const safeUrl = u => typeof u === "string" && u.startsWith("https://") ? u : null;
+const fmt = iso => { const d = new Date(iso); if (isNaN(d)) return ""; return `${d.getMonth()+1}/${d.getDate()} ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}`; };
+const todayKey = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`; };
+let db = null, report = null, reportId = null;
+
+function schedList(ul, items) {
+  ul.replaceChildren(...(items || []).map(it => {
+    const li = el("li"); li.append(el("time", "num", it.time || "終日"));
+    const s = el("span", null, it.title || ""); if (it.place) s.append(el("small", null, it.place));
+    li.append(s); return li; }));
+}
+function renderReport() {
+  const r = report || {};
+  $("#reportDate").textContent = reportId ? reportId.replace(/^(\d+)-0?(\d+)-0?(\d+)$/, "$2月$3日") + (reportId === todayKey() ? "" : "（最新）") : "";
+  $("#summary").hidden = !r.summary; $("#summary").textContent = r.summary || "";
+  schedList($("#sched"), r.schedule);
+  $("#schedEmpty").hidden = !!(r.schedule && r.schedule.length);
+  $("#schedEmpty").textContent = report ? "予定はありません。" : "まだ報告がありません。次の巡回で届きます。";
+  schedList($("#tomorrow"), r.tomorrow);
+  $("#tomorrowBox").hidden = !(r.tomorrow && r.tomorrow.length);
+  const done = r.done || {};
+  $("#todos").replaceChildren(...(r.todos || []).map((t, i) => {
+    const li = el("li", done[i] ? "done" : null);
+    const cb = el("input"); cb.type = "checkbox"; cb.id = "todo-" + i; cb.checked = !!done[i];
+    cb.addEventListener("change", async () => {
+      try { await db.doc("reports/" + reportId).update({ done: { ...done, [i]: cb.checked } }); }
+      catch (e) { cb.checked = !cb.checked; note("チェックを保存できませんでした", true); }
+    });
+    const lb = el("label"); lb.htmlFor = cb.id;
+    if (t.urgent) lb.append(el("span", "tag urgent", "急ぎ"));
+    lb.append(document.createTextNode(t.text || ""));
+    if (t.source) lb.append(el("small", null, t.source));
+    li.append(cb, lb); return li; }));
+  $("#todoEmpty").hidden = !!(r.todos && r.todos.length);
+}
+function renderDrafts(docs) {
+  const rows = docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const pending = rows.filter(r => r.status !== "確認済み");
+  $("#draftCount").hidden = !pending.length; $("#draftCount").textContent = pending.length + "件 確認待ち";
+  $("#draftCount").className = "count alert";
+  $("#draftEmpty").hidden = !!rows.length;
+  $("#drafts").replaceChildren(...rows.slice(0, 20).map(r => {
+    const c = el("div", "card " + (r.status === "確認済み" ? "checked" : "pending"));
+    c.append(el("h4", null, r.subject || "（件名なし）"));
+    c.append(el("div", "meta", `宛先 ${r.to || "未設定"}　${fmt(r.createdAt)}`));
+    if (r.reason) c.append(el("div", "meta", r.reason));
+    c.append(el("pre", null, r.body || ""));
+    const row = el("div", "row");
+    const u = safeUrl(r.gmailUrl);
+    if (u) { const a = el("a", "btn", "Gmailで開く"); a.href = u; a.target = "_blank"; a.rel = "noopener"; row.append(a); }
+    const cp = el("button", "btn", "文面をコピー"); cp.type = "button";
+    cp.addEventListener("click", async () => { try { await navigator.clipboard.writeText(r.body || ""); cp.textContent = "コピーしました"; } catch (e) { cp.textContent = "コピーできませんでした"; } });
+    row.append(cp);
+    if (r.status !== "確認済み") {
+      const ok = el("button", "btn", "確認済みにする"); ok.type = "button";
+      ok.addEventListener("click", async () => { try { await db.doc("drafts/" + r.id).update({ status: "確認済み" }); } catch (e) { note("保存できませんでした", true); } });
+      row.append(ok);
+    } else row.append(el("span", "tag ok", "確認済み"));
+    c.append(row); return c; }));
+}
+const REQ_TAG = { "受付": "wait", "作業中": "work", "完了": "ok", "要確認": "urgent" };
+function renderReqs(docs) {
+  const rows = docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const open = rows.filter(r => r.status !== "完了");
+  $("#reqCount").hidden = !open.length; $("#reqCount").textContent = open.length + "件 進行中";
+  $("#reqEmpty").hidden = !!rows.length;
+  $("#reqs").replaceChildren(...rows.slice(0, 30).map(r => {
+    const c = el("div", "card");
+    const h = el("h4"); h.append(el("span", "tag " + (REQ_TAG[r.status] || "wait"), r.status || "受付"), document.createTextNode(r.text || ""));
+    c.append(h, el("div", "meta", `${r.kind || "おまかせ"}　${fmt(r.createdAt)} 依頼${r.doneAt ? "　" + fmt(r.doneAt) + " 完了" : ""}`));
+    if (r.result) c.append(el("pre", null, r.result));
+    const row = el("div", "row");
+    const u = safeUrl(r.link);
+    if (u) { const a = el("a", "btn", "できたものを開く"); a.href = u; a.target = "_blank"; a.rel = "noopener"; row.append(a); }
+    if (r.status === "受付") {
+      const x = el("button", "btn", "取り消す"); x.type = "button";
+      x.addEventListener("click", async () => { try { await db.doc("requests/" + r.id).delete(); } catch (e) { note("取り消せませんでした", true); } });
+      row.append(x);
+    }
+    if (row.children.length) c.append(row);
+    return c; }));
+}
+function renderLog(docs) {
+  const rows = docs.map(d => d.data()).sort((a, b) => String(b.at).localeCompare(String(a.at))).slice(0, 40);
+  $("#logEmpty").hidden = !!rows.length;
+  $("#log").replaceChildren(...rows.map(r => { const li = el("li"); li.append(el("time", "num", fmt(r.at)), el("span", null, r.text || "")); return li; }));
+}
+function note(text, warn) { $("#status").textContent = text; $("#status").classList.toggle("warn", !!warn); $("#status").hidden = !text; }
+
+$("#reqForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const text = $("#reqText").value.trim(); if (!text || !db) return;
+  $("#reqSend").disabled = true;
+  try {
+    await db.collection("requests").add({ text, kind: $("#reqKind").value, status: "受付", createdAt: new Date().toISOString() });
+    $("#reqText").value = ""; $("#reqText").dispatchEvent(new Event("input", { bubbles: true }));
+    note("依頼を受け付けました。次の巡回で取りかかります。");
+  } catch (err) { note("依頼を保存できませんでした。もう一度お試しください。", true); }
+  $("#reqSend").disabled = false;
+});
+
+(async () => {
+  const timer = setTimeout(() => note("読み込みに時間がかかっています。しばらくしてから開き直してください。", true), 10000);
+  try { db = await window.claude?.use("db"); } catch (e) { db = null; }
+  if (!db) { clearTimeout(timer); note("データに接続できません。claude.ai にサインインして開いてください。", true); $("#duty").textContent = "未接続"; return; }
+  $("#reqSend").disabled = false;
+  const fail = () => { clearTimeout(timer); note("データを読み込めませんでした。開き直してください。", true); };
+  db.collection("reports").onSnapshot(snap => {
+    clearTimeout(timer); if ($("#status").textContent.startsWith("データを読み込")) note("");
+    const docs = [...snap.docs].sort((a, b) => b.id.localeCompare(a.id));
+    reportId = docs[0] ? docs[0].id : null; report = docs[0] ? docs[0].data() : null; renderReport();
+  }, fail);
+  db.doc("desk/status").onSnapshot(s => {
+    const d = s.exists ? s.data() : {};
+    $("#lastRun").textContent = d.lastRunAt ? fmt(d.lastRunAt) : "まだありません";
+    const p = $("#duty"); p.textContent = d.state || "待機中"; p.className = "pill" + (d.state === "作業中" ? " busy" : "");
+  }, fail);
+  db.collection("drafts").onSnapshot(s => renderDrafts(s.docs), fail);
+  db.collection("requests").onSnapshot(s => renderReqs(s.docs), fail);
+  db.collection("log").onSnapshot(s => renderLog(s.docs), fail);
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
