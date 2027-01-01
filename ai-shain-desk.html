@@ -45,7 +45,7 @@ header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px clamp
 .chara svg{width:96px;height:96px;flex:none}
 .a-bg{fill:var(--chara-bg)}
 .a-skin{fill:#f6dcc8}.a-neck{fill:#e6c3ab}.a-hair{fill:#24383a}.a-white{fill:#fff}.a-iris{fill:#2f8a70}.a-pupil{fill:#14211f}.a-blush{fill:#e8826f;opacity:.4}
-.a-lash{fill:none;stroke:#14211f;stroke-width:2.6;stroke-linecap:round}.a-hairhl{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:3;stroke-linecap:round}.a-nose{stroke-width:1.400}.a-suit{fill:#232a2b}.a-shirt{fill:#fbfbf8}.a-tie{fill:#2c5b4d}
+.a-lash{fill:none;stroke:#14211f;stroke-width:2.6;stroke-linecap:round}.a-hairhl{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:3;stroke-linecap:round}.a-nose{stroke-width:1.4}.a-clip{fill:none;stroke:#e0b04a;stroke-width:3;stroke-linecap:round}.a-suit{fill:#232a2b}.a-shirt{fill:#fbfbf8}.a-tie{fill:#2c5b4d}
 .a-face{fill:none;stroke:#14211f;stroke-width:1.800;stroke-linecap:round}
 .a-eyes{transform-origin:60px 63px}
 .a-ring{fill:none;stroke:var(--frame);stroke-width:1.5}
@@ -138,10 +138,10 @@ select{border:0;border-bottom:1px solid var(--ink);border-radius:0;background:tr
       <defs><clipPath id="a-clip"><circle cx="60" cy="60" r="56"/></clipPath></defs>
       <g clip-path="url(#a-clip)">
         <rect class="a-bg" width="120" height="120"/>
-        <path class="a-hair" d="M31 62 Q25 20 60 18 Q95 20 89 62 Q90 78 83 88 L37 88 Q30 78 31 62Z"/>
+        <path class="a-hair" d="M29 62 Q23 18 60 16 Q97 18 91 62 Q95 92 91 124 L29 124 Q25 92 29 62Z"/>
         <path class="a-suit" d="M8 124 Q12 98 43 91 L60 106 L77 91 Q108 98 112 124Z"/>
         <path class="a-shirt" d="M46 90 L60 107 L74 90 L67 84 L53 84Z"/>
-        <path class="a-tie" d="M56.5 100 h7 l2.5 13 l-6 7 l-6 -7Z"/>
+        <path class="a-tie" d="M60 101 l-9 -4.5 v10Z M60 101 l9 -4.5 v10Z"/><circle class="a-tie" cx="60" cy="101" r="2.4"/>
         <path class="a-neck" d="M53 76 h14 v10 q-7 7 -14 0Z"/>
         <circle class="a-skin" cx="37.5" cy="62" r="4.5"/><circle class="a-skin" cx="82.5" cy="62" r="4.5"/>
         <path class="a-skin" d="M37 54 Q37 38 60 36 Q83 38 83 54 Q83 70 71 80 Q60 88 49 80 Q37 70 37 54Z"/>
@@ -160,6 +160,9 @@ select{border:0;border-bottom:1px solid var(--ink);border-radius:0;background:tr
         <ellipse class="a-mouth-busy a-pupil" cx="60" cy="79" rx="2.2" ry="2.4"/>
         <path class="a-hair" d="M33 60 Q28 22 60 19 Q92 22 87 60 Q86 48 80 40 Q77 47 71 49 Q71 43 67 39 Q60 48 50 50 Q52 45 50 40 Q44 47 38 49 Q35 52 33 60Z"/>
         <path class="a-hair" d="M57 21 Q54 9 67 7 Q61 13 64 21Z"/>
+        <path class="a-hair" d="M34 56 Q29 80 35 103 Q42 94 41 72Z M86 56 Q91 80 85 103 Q78 94 79 72Z"/>
+        <path class="a-lash" d="M41.5 60.5 l-3.2 -1.8 M78.5 60.5 l3.2 -1.8" style="stroke-width:1.8"/>
+        <path class="a-clip" d="M40.5 45 l6.5 -3.5"/>
         <path class="a-hairhl" d="M65 27 Q74 29 79 37"/>
       </g>
       <circle class="a-ring" cx="60" cy="60" r="56"/>
