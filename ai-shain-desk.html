@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CasaN AI社員デスク</title>
-<meta name="claude:search" content="AI社員の仕事ぶりを見る専用画面。朝の報告（予定と対応事項）、メール返信の下書き、依頼箱、作業記録が罫線で区切った日報用紙のような一枚に並ぶ。依頼を書き込むとAI社員が次の巡回で取りかかり、結果がここに戻る。スーツを着た白いうさぎのAI社員「カイ」が吹き出しで報告する。AI秘書ボード、業務デスクとも呼べる。">
+<meta name="claude:search" content="AI社員の仕事ぶりを見る専用画面。朝の報告（予定と対応事項）、メール返信の下書き、依頼箱、作業記録が罫線で区切った日報用紙のような一枚に並ぶ。依頼を書き込むとAI社員が次の巡回で取りかかり、結果がここに戻る。丸くてゆるい白うさぎのAI社員「カイ」が吹き出しで報告する。AI秘書ボード、業務デスクとも呼べる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;600&family=BIZ+UDPGothic:wght@400;700&display=swap">
 <style>
@@ -45,9 +45,9 @@ header{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px clamp
 .chara svg{width:96px;height:96px;flex:none}
 .a-bg{fill:var(--chara-bg)}
 .a-skin{fill:#f6dcc8}.a-neck{fill:#e6c3ab}.a-hair{fill:#24383a}.a-white{fill:#fff}.a-iris{fill:#2f8a70}.a-pupil{fill:#14211f}.a-blush{fill:#e8826f;opacity:.4}
-.a-lash{fill:none;stroke:#14211f;stroke-width:2.6;stroke-linecap:round}.a-hairhl{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:3;stroke-linecap:round}.a-nose{stroke-width:1.4}.r-fur{fill:#fbfaf6;stroke:#14211f;stroke-width:1.6;stroke-linejoin:round}.r-ear{fill:#f3b9ae}.r-nose{fill:#e8826f;stroke:#14211f;stroke-width:1;stroke-linejoin:round}.a-clip{fill:none;stroke:#e0b04a;stroke-width:3;stroke-linecap:round}.a-suit{fill:#232a2b}.a-shirt{fill:#fbfbf8}.a-tie{fill:#2c5b4d}
+.a-lash{fill:none;stroke:#14211f;stroke-width:2.6;stroke-linecap:round}.a-hairhl{fill:none;stroke:#fff;stroke-opacity:.28;stroke-width:3;stroke-linecap:round}.a-nose{stroke-width:1.4}.r-fur{fill:#fbfaf6;stroke:#14211f;stroke-width:2.2;stroke-linejoin:round}.r-ear{fill:#f3b9ae}.r-nose{fill:#e8826f;stroke:#14211f;stroke-width:1;stroke-linejoin:round}.a-clip{fill:none;stroke:#e0b04a;stroke-width:3;stroke-linecap:round}.a-suit{fill:#232a2b}.a-shirt{fill:#fbfbf8}.a-tie{fill:#2c5b4d}
 .a-face{fill:none;stroke:#14211f;stroke-width:1.800;stroke-linecap:round}
-.a-eyes{transform-origin:60px 63px}
+.a-eyes{transform-origin:60px 72px}
 .a-ring{fill:none;stroke:var(--frame);stroke-width:1.5}
 .a-dot{fill:var(--green);stroke:var(--paper);stroke-width:4}
 .c-busy .a-dot{fill:var(--orange)}
@@ -138,24 +138,17 @@ select{border:0;border-bottom:1px solid var(--ink);border-radius:0;background:tr
       <defs><clipPath id="a-clip"><circle cx="60" cy="60" r="56"/></clipPath></defs>
       <g clip-path="url(#a-clip)">
         <rect class="a-bg" width="120" height="120"/>
-        <path class="r-fur" d="M40 50 Q30 18 42 8 Q54 14 53 46Z"/>
-        <path class="r-ear" d="M43 44 Q37 22 43 15 Q49 22 49 43Z"/>
-        <path class="r-fur" d="M67 46 Q68 20 84 14 Q98 22 80 36 Q78 44 78 50Z"/>
-        <path class="r-ear" d="M71 43 Q72 26 83 20 Q88 25 77 34 Q75 40 75 45Z"/>
-        <path class="a-suit" d="M10 124 Q14 100 44 94 L60 106 L76 94 Q106 100 110 124Z"/>
-        <path class="a-shirt" d="M47 93 L60 107 L73 93 L66 88 L54 88Z"/>
-        <path class="a-tie" d="M60 102 l-9 -4.5 v10Z M60 102 l9 -4.5 v10Z"/><circle class="a-tie" cx="60" cy="102" r="2.4"/>
-        <ellipse class="r-fur" cx="60" cy="66" rx="29" ry="25"/>
-        <ellipse class="a-blush" cx="40" cy="74" rx="5" ry="2.6"/><ellipse class="a-blush" cx="80" cy="74" rx="5" ry="2.6"/>
-        <g class="a-eyes">
-          <ellipse class="a-iris" cx="47" cy="64" rx="5" ry="6.5"/><ellipse class="a-iris" cx="73" cy="64" rx="5" ry="6.5"/>
-          <ellipse class="a-pupil" cx="47" cy="64.5" rx="2.8" ry="4"/><ellipse class="a-pupil" cx="73" cy="64.5" rx="2.8" ry="4"/>
-          <circle class="a-white" cx="45" cy="61" r="2"/><circle class="a-white" cx="71" cy="61" r="2"/>
-          <path class="a-lash" d="M40.5 60 Q47 54.5 54 60 M66 60 Q73 54.5 79.5 60" style="stroke-width:2"/>
-        </g>
-        <path class="r-nose" d="M57.5 71 h5 l-2.5 3Z"/>
-        <path class="a-face a-mouth" d="M54 77 q3 3 6 0 q3 3 6 0"/>
-        <ellipse class="a-mouth-busy a-pupil" cx="60" cy="78.5" rx="2.2" ry="2.4"/>
+        <ellipse class="r-fur" cx="45" cy="36" rx="9.5" ry="17" transform="rotate(-10 45 36)"/>
+        <ellipse class="r-ear" cx="45" cy="37" rx="4.5" ry="10.5" transform="rotate(-10 45 37)"/>
+        <ellipse class="r-fur" cx="77" cy="37" rx="9.5" ry="17" transform="rotate(16 77 37)"/>
+        <ellipse class="r-ear" cx="77" cy="38" rx="4.5" ry="10.5" transform="rotate(16 77 38)"/>
+        <path class="r-fur" d="M60 44 Q92 44 96 74 Q99 104 60 104 Q21 104 24 74 Q28 44 60 44Z"/>
+        <ellipse class="a-blush" cx="40" cy="80" rx="6" ry="3.4"/><ellipse class="a-blush" cx="80" cy="80" rx="6" ry="3.4"/>
+        <g class="a-eyes"><circle class="a-pupil" cx="47" cy="72" r="3.2"/><circle class="a-pupil" cx="73" cy="72" r="3.2"/>
+          <circle class="a-white" cx="46" cy="70.8" r="1"/><circle class="a-white" cx="72" cy="70.8" r="1"/></g>
+        <path class="a-face a-mouth" d="M55 79 q2.5 3 5 0 q2.5 3 5 0"/>
+        <ellipse class="a-mouth-busy a-pupil" cx="60" cy="81" rx="2" ry="2.2"/>
+        <path class="a-tie" d="M60 100 l-8 -4 v9Z M60 100 l8 -4 v9Z"/><circle class="a-tie" cx="60" cy="100.5" r="2.2"/>
       </g>
       <circle class="a-ring" cx="60" cy="60" r="56"/>
       <circle class="a-dot" cx="100" cy="100" r="9"/>
