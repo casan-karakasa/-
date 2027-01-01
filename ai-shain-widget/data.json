@@ -1,28 +1,44 @@
 {
- "at": "2027-01-01T12:20:00Z",
- "say": "返信が必要なメールはなし。SouAIの請求書だけご確認を。",
+ "at": "2027-01-01T22:57:00Z",
+ "say": "返信が必要なメールはなし。今日は沖縄へ移動。",
  "todos": [
   {
-   "title": "KUKAKUへ契約依頼を送信済み。返信待ち",
+   "title": "KUKAKU契約手続き。1/3デモ終了後に画面から",
    "urgent": true
   },
   {
-   "title": "SouAI請求書495,000円の支払い。1/31まで",
+   "title": "Google Workspace 支払い受領の確認",
    "urgent": false
   },
   {
-   "title": "クラウドサイン12月分の明細と決済案内を確認",
-   "urgent": false
-  },
-  {
-   "title": "Slack・Notionなどに新端末のログイン通知",
+   "title": "Plaudのお知らせ確認。影響なし・対応不要",
    "urgent": false
   }
  ],
  "events": [
   {
-   "time": "9:00–10:00",
-   "title": "株式会社CasaNミーティング"
+   "time": "6:33",
+   "title": "新幹線 福山→博多"
+  },
+  {
+   "time": "9:35",
+   "title": "JTA053 福岡→那覇"
+  },
+  {
+   "time": "12:00",
+   "title": "タイムズカー 那覇久茂地"
+  },
+  {
+   "time": "14:00",
+   "title": "沖縄そば EIBUN"
+  },
+  {
+   "time": "19:00",
+   "title": "焼肉ホルモン 萬たく"
+  },
+  {
+   "time": "〜22:00",
+   "title": "サウスゲートホテル沖縄"
   }
  ],
  "drafts": 0,
