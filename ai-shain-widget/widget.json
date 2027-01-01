@@ -1,1 +1,33 @@
-{"skill": "97be1c24.3437320c", "harness": "1.1", "name": "AI社員ミミ", "prompt": "AI社員デスク（うさぎのAI社員ミミの報告・対応事項・予定）をiPhoneのウィジェットにして", "look": {"level": 3, "style": "Memo slip", "idea": "ミミの報告と残りの対応事項がひと目でわかる", "hero": "白うさぎの顔と対応事項の件数", "archetype": "color-coded list", "palette": "light pink, deep plum ink", "type": "default"}, "hosts": [], "location": false, "settings": [], "connector": null, "feed": true, "updates": [{"kind": "routine", "origin": "inferred", "cron": "CRON_TZ=Asia/Tokyo 13 8 * * *", "when": "毎朝8時15分ごろ", "reads": [], "most": {"todos": 8, "events": 6}}]}
+{
+ "skill": "97be1c24.4d16a0b0",
+ "harness": "1.1",
+ "name": "AI社員うさぎ",
+ "prompt": "AI社員デスク（うさぎのAI社員うさぎの報告・対応事項・予定）をiPhoneのウィジェットにして。ウィジェットを触ったらAI社員デスクのページを開く",
+ "look": {
+  "level": 3,
+  "style": "Memo slip",
+  "idea": "うさぎの報告と残りの対応事項がひと目でわかる",
+  "hero": "白うさぎの顔と対応事項の件数",
+  "archetype": "color-coded list",
+  "palette": "light pink, deep plum ink",
+  "type": "default"
+ },
+ "hosts": [],
+ "location": false,
+ "settings": [],
+ "connector": null,
+ "feed": true,
+ "updates": [
+  {
+   "kind": "routine",
+   "origin": "inferred",
+   "cron": "CRON_TZ=Asia/Tokyo 13 8 * * *",
+   "when": "毎朝8時15分ごろ",
+   "reads": [],
+   "most": {
+    "todos": 8,
+    "events": 6
+   }
+  }
+ ]
+}
