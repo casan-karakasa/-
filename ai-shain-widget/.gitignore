@@ -1,0 +1,6 @@
+# チェックツールが毎回作り直すファイル
+*.svg
+index.html
+preview.json
+start.js
+review.json
