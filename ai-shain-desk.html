@@ -4,25 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>CasaN AI社員デスク</title>
-<meta name="claude:search" content="AI社員の仕事ぶりを見る専用画面。朝の報告（予定と対応事項）、メール返信の下書き、依頼箱、作業記録が一枚に並ぶ。依頼を書き込むとAI社員が次の巡回で取りかかり、結果がここに戻る。傘をかぶった丸いキャラクター「カサまる」が吹き出しで報告する。AI秘書ボード、業務デスクとも呼べる。">
+<meta name="claude:search" content="AI社員の仕事ぶりを見る専用画面。朝の報告（予定と対応事項）、メール返信の下書き、依頼箱、作業記録が一枚に並ぶ。依頼を書き込むとAI社員が次の巡回で取りかかり、結果がここに戻る。スーツ姿のAI社員「カイ」の顔アイコンが吹き出しで報告する。AI秘書ボード、業務デスクとも呼べる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* Layout: AI社員の机。上に名札と勤務状況、左に今日の報告、中央に確認待ちの下書き、右に依頼箱、下に作業記録 */
 :root{
   --board:#f6f8f7; --panel:#ffffff; --frame:#b8bfc6; --ink:#1c2632; --muted:#65707c;
-  --line:#dde2e5; --accent:#1f5fbf; --accent-soft:#e3ecfa;
+  --line:#dde2e5; --accent:#1f5fbf; --accent-soft:#e3ecfa; --chara-bg:#cfe0fa;
   --green:#1c8757; --green-soft:#e1f3ea; --red:#cf3a2e; --red-soft:#fbe6e3; --orange:#b96a14; --orange-soft:#fbefe1;
   --f-marker:"Klee One","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;
   --f-body:"Zen Kaku Gothic New","Hiragino Sans","Yu Gothic",sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --board:#171c21; --panel:#1e242a; --frame:#3b444d; --ink:#e7ecef; --muted:#97a2ad;
-  --line:#2b333b; --accent:#6b9cf0; --accent-soft:#1f2c42;
+  --line:#2b333b; --accent:#6b9cf0; --accent-soft:#1f2c42; --chara-bg:#34507e;
   --green:#4fc28a; --green-soft:#183326; --red:#f07468; --red-soft:#3d211e; --orange:#eea35a; --orange-soft:#3a2c1c; color-scheme:dark}}
 :root[data-theme="dark"]{
   --board:#171c21; --panel:#1e242a; --frame:#3b444d; --ink:#e7ecef; --muted:#97a2ad;
-  --line:#2b333b; --accent:#6b9cf0; --accent-soft:#1f2c42;
+  --line:#2b333b; --accent:#6b9cf0; --accent-soft:#1f2c42; --chara-bg:#34507e;
   --green:#4fc28a; --green-soft:#183326; --red:#f07468; --red-soft:#3d211e; --orange:#eea35a; --orange-soft:#3a2c1c; color-scheme:dark}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -37,28 +37,18 @@ h1,h2,h3,p{margin:0}
 
 header{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px}
 .chara{display:flex;align-items:center;gap:14px;flex:1 1 420px;min-width:0}
-.chara svg{width:104px;height:104px;flex:none;overflow:visible}
-.c-body{fill:var(--panel);stroke:var(--ink);stroke-width:3}
-.c-hat{fill:var(--accent);stroke:var(--ink);stroke-width:3;stroke-linejoin:round}
-.c-line{fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-.c-ink{fill:var(--ink)}
-.c-cheek{fill:var(--red);opacity:.35}
-.c-sweat{fill:var(--accent);opacity:0}
-.c-eyes{transform-origin:60px 70px}
-.c-busy .c-sweat{opacity:.9}
-.c-mouth-busy,.c-busy .c-mouth{display:none}
-.c-busy .c-mouth-busy{display:inline}
-.c-arm-r{transform-origin:86px 84px}
-@media (prefers-reduced-motion:no-preference){
-  .c-eyes{animation:cblink 4.5s infinite}
-  .chara svg{animation:cbob 3.6s ease-in-out infinite}
-  .c-arm-r{animation:cwave 3.6s ease-in-out infinite}
-  .c-busy{animation-duration:.9s!important}
-  .c-busy .c-arm-r{animation-duration:.5s}
-}
-@keyframes cblink{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
-@keyframes cbob{50%{transform:translateY(-4px)}}
-@keyframes cwave{0%,60%,100%{transform:rotate(0)}70%,90%{transform:rotate(-28deg)}80%{transform:rotate(8deg)}}
+.chara svg{width:92px;height:92px;flex:none}
+.a-bg{fill:var(--chara-bg)}
+.a-skin{fill:#f1cfb4}.a-hair{fill:#1d2530}.a-suit{fill:#24344f}.a-shirt{fill:#fff}.a-tie{fill:var(--accent)}
+.a-face{fill:none;stroke:#1d2530;stroke-width:2;stroke-linecap:round}
+.a-eyes{fill:#1d2530;transform-origin:60px 58px}
+.a-ring{fill:none;stroke:var(--frame);stroke-width:2}
+.a-dot{fill:var(--green);stroke:var(--board);stroke-width:3}
+.c-busy .a-dot{fill:var(--orange)}
+.a-mouth-busy,.c-busy .a-mouth{display:none}
+.c-busy .a-mouth-busy{display:inline}
+@media (prefers-reduced-motion:no-preference){.a-eyes{animation:cblink 5s infinite}.c-busy .a-dot{animation:blink 1.4s infinite}}
+@keyframes cblink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
 .talk{display:flex;flex-direction:column;gap:6px;min-width:0}
 .nameplate{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
 .bubble{position:relative;background:var(--panel);border:1.5px solid var(--frame);border-radius:14px;padding:10px 14px;
@@ -132,22 +122,27 @@ select{border:1.5px solid var(--line);border-radius:8px;background:var(--panel);
 <body>
 <header>
   <div class="chara">
-    <svg id="chara" viewBox="0 0 120 120" role="img" aria-label="AI社員のカサまる">
-      <path class="c-line" d="M34 86 q-12 4 -14 14"/>
-      <g class="c-arm-r"><path class="c-line" d="M86 84 q12 0 16 -12"/></g>
-      <ellipse class="c-body" cx="60" cy="76" rx="32" ry="30"/>
-      <path class="c-hat" d="M14 50 Q60 -6 106 50 Q94 40 83 50 Q71.5 40 60 50 Q48.5 40 37 50 Q26 40 14 50Z"/>
-      <path class="c-line" d="M60 14 v-8"/>
-      <g class="c-eyes"><circle class="c-ink" cx="48" cy="70" r="4"/><circle class="c-ink" cx="72" cy="70" r="4"/></g>
-      <circle class="c-cheek" cx="40" cy="80" r="5"/><circle class="c-cheek" cx="80" cy="80" r="5"/>
-      <path class="c-line c-mouth" d="M53 82 q7 7 14 0"/>
-      <path class="c-line c-mouth-busy" d="M54 85 h12"/>
-      <path class="c-sweat" d="M96 52 q5 8 0 11 q-5 -3 0 -11Z"/>
-      <path class="c-line" d="M48 106 v6 M72 106 v6"/>
+    <svg id="chara" viewBox="0 0 120 120" role="img" aria-label="AI社員のカイ">
+      <defs><clipPath id="a-clip"><circle cx="60" cy="60" r="56"/></clipPath></defs>
+      <g clip-path="url(#a-clip)">
+        <rect class="a-bg" width="120" height="120"/>
+        <path class="a-suit" d="M12 124 Q14 94 42 87 L60 102 L78 87 Q106 94 108 124Z"/>
+        <path class="a-shirt" d="M46 86 L60 104 L74 86Z"/>
+        <path class="a-tie" d="M56.5 97 h7 l2.5 15 l-6 7 l-6 -7Z"/>
+        <path class="a-skin" d="M52 72 h16 v14 q-8 8 -16 0Z"/>
+        <ellipse class="a-skin" cx="60" cy="55" rx="20" ry="23"/>
+        <path class="a-hair" d="M39 56 Q34 26 60 25 Q88 25 81 57 Q80 45 72 39 Q58 47 44 41 Q40 46 39 56Z"/>
+        <g class="a-eyes"><ellipse cx="51.5" cy="58" rx="2.2" ry="3"/><ellipse cx="68.5" cy="58" rx="2.2" ry="3"/></g>
+        <path class="a-face" d="M47 51.5 q4 -2 8 -.5 M65 51 q4 -1.500 8 .5"/>
+        <path class="a-face a-mouth" d="M54 68 q6 4 12 0"/>
+        <path class="a-face a-mouth-busy" d="M55.5 69 h9"/>
+      </g>
+      <circle class="a-ring" cx="60" cy="60" r="56"/>
+      <circle class="a-dot" cx="100" cy="100" r="9"/>
     </svg>
     <div class="talk">
       <div class="nameplate ttl">
-        <h1>カサまる</h1>
+        <h1>カイ</h1>
         <small>CasaN 専属 AI社員</small>
       </div>
       <p class="bubble" id="summary">おつかれさまです。いま机に向かっています。</p>
